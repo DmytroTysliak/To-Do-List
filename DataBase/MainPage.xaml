@@ -1,0 +1,96 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:DataBase.MVVM"
+             xmlns:converters="clr-namespace:DataBase.Converters"
+             x:Class="DataBase.MainPage">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <converters:BoolToTextDecorationConverter x:Key="BoolToTextDecorationConverter"/>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <StackLayout Padding="20" Spacing="15">
+        <Label Text="Todo List"
+               FontSize="27"
+               HorizontalOptions="Center"
+               FontAttributes="Italic" />
+
+        <Entry Placeholder="Enter new task"
+               Text="{Binding NewTaskTitle, Mode=TwoWay}"/>
+
+        <Button Text="Add"
+            Command="{Binding AddItemCommand}"
+            BackgroundColor="#6200EE"
+            TextColor="White"
+            CornerRadius="25"
+            HeightRequest="50"
+            WidthRequest="600"
+            FontAttributes="Bold"
+            FontSize="18"/>
+
+        <CollectionView ItemsSource="{Binding TodoItems}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="5" ColumnDefinitions="Auto,*,Auto" VerticalOptions="Center">
+                        <!-- Галочка, прив'язана до моделі (щоб зберігати стан) -->
+                        <CheckBox x:Name="chkCompleted"
+                        Grid.Column="0"
+                        IsChecked="{Binding IsCompleted, Mode=TwoWay}"
+                        VerticalOptions="Center" />
+
+                        <!-- Текст: використовує DataTrigger, який дивиться на IsChecked чекбокса -->
+                        <Label Grid.Column="1"
+                        Text="{Binding Title}"
+                        FontSize="23"
+                        VerticalOptions="Center"
+                        HorizontalOptions="StartAndExpand"
+                        Margin="5,0">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label"
+                                Binding="{Binding Source={x:Reference chkCompleted}, Path=IsChecked}"
+                                Value="True">
+                                    <Setter Property="TextDecorations" Value="Strikethrough" />
+                                    <Setter Property="TextColor" Value="Gray" />
+                                </DataTrigger>
+                                <DataTrigger TargetType="Label"
+                                Binding="{Binding Source={x:Reference chkCompleted}, Path=IsChecked}"
+                                Value="False">
+                                    <Setter Property="TextDecorations" Value="None" />
+                                    <Setter Property="TextColor" Value="Black" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+
+                        <!-- Дві кнопки в одній горизонтальній групі -->
+                        <HorizontalStackLayout Grid.Column="2" Spacing="10" HorizontalOptions="End">
+                            <!-- Кнопка редагування -->
+                            <Button WidthRequest="60" HeightRequest="60"
+                            
+                            BackgroundColor="White"
+                            Command="{Binding Source={RelativeSource AncestorType={x:Type local:MainViewModel}}, Path=EditItemCommand}"
+                            CommandParameter="{Binding .}">
+                                <Button.ImageSource>
+                                    <FileImageSource File="pencil.png"/>
+                                </Button.ImageSource>
+                            </Button>
+
+                            <!-- Кнопка видалення -->
+                            <Button WidthRequest="60" HeightRequest="60"
+                            BackgroundColor="Transparent"
+                            Command="{Binding Source={RelativeSource AncestorType={x:Type local:MainViewModel}}, Path=DeleteItemCommand}"
+                            CommandParameter="{Binding .}">
+                                <Button.ImageSource>
+                                    <FileImageSource File="trash.png"/>
+                                </Button.ImageSource>
+                            </Button>
+                        </HorizontalStackLayout>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </StackLayout>
+
+</ContentPage>
