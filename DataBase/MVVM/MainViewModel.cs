@@ -26,7 +26,10 @@ namespace DataBase.MVVM
 
 		}
 
-		[RelayCommand]
+        [ObservableProperty]
+        private DateTime newTaskDate = DateTime.Today;
+
+        [RelayCommand]
 		private async void LoadItems()
 		{
 			var items = await _database.GetItems();
@@ -34,14 +37,15 @@ namespace DataBase.MVVM
 		}
 
 		[RelayCommand]
-		private async void AddItem()
+		private async Task AddItem()
 		{
 			if (!string.IsNullOrEmpty(newTaskTitle))
 			{
-				var newItem = new TodoItem { Title = NewTaskTitle, IsCompleted = false };
+				var newItem = new TodoItem { Title = NewTaskTitle, DateCreated = NewTaskDate, IsCompleted = false};
 				await _database.SaveItem(newItem);
-				NewTaskTitle = "";
-				LoadItems();
+				NewTaskTitle = string.Empty;
+                NewTaskDate = DateTime.Today;
+                LoadItems();
 			}
 		}
 

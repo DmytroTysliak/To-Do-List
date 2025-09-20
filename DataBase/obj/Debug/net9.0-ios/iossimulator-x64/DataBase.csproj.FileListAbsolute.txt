@@ -256,6 +256,7 @@ C:\MAUI\DB\DataBase\DataBase\bin\Debug\net9.0-ios\iossimulator-x64\libxamarin-do
 C:\MAUI\DB\DataBase\DataBase\bin\Debug\net9.0-ios\iossimulator-x64\libxamarin-dotnet-nativeaot.a
 C:\MAUI\DB\DataBase\DataBase\bin\Debug\net9.0-ios\iossimulator-x64\libxamarin-dotnet.a
 C:\MAUI\DB\DataBase\DataBase\bin\Debug\net9.0-ios\iossimulator-x64\libxamarin-dotnet.dylib
+C:\MAUI\DB\DataBase\DataBase\obj\Debug\net9.0-ios\iossimulator-x64\build-signature\signature
 C:\MAUI\DB\DataBase\DataBase\obj\Debug\net9.0-ios\iossimulator-x64\DataBase.csproj.AssemblyReference.cache
 C:\MAUI\DB\DataBase\DataBase\obj\Debug\net9.0-ios\iossimulator-x64\mauiimage.inputs
 C:\MAUI\DB\DataBase\DataBase\obj\Debug\net9.0-ios\iossimulator-x64\mauifont.inputs

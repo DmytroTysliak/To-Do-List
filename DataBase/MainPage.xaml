@@ -63,11 +63,30 @@
                             </Label.Triggers>
                         </Label>
 
+                        <!-- Текст і дата -->
+                        <VerticalStackLayout Spacing="2" VerticalOptions="CenterAndExpand">
+                            <Label Grid.Column="1"
+                               Text="{Binding Title}"
+                               FontSize="23"
+                               VerticalOptions="Center"
+                               HorizontalOptions="StartAndExpand"
+                               Margin="5,0"/>
+
+                            <Label Grid.Column="2"
+                               Text="{Binding DueDate, StringFormat='{0:dd.MM.yyyy}'}"
+                               FontSize="14"
+                               TextColor="Gray"
+                               VerticalOptions="End"
+                               HorizontalOptions="Start"
+                               Margin="5,25,0,0"/>  
+                        </VerticalStackLayout>
+
                         <!-- Дві кнопки в одній горизонтальній групі -->
                         <HorizontalStackLayout Grid.Column="2" Spacing="10" HorizontalOptions="End">
                             <!-- Кнопка редагування -->
                             <Button WidthRequest="60" HeightRequest="60"
-                            
+                            CornerRadius="20"
+                            Shadow="5,5,0,0,Gray"
                             BackgroundColor="White"
                             Command="{Binding Source={RelativeSource AncestorType={x:Type local:MainViewModel}}, Path=EditItemCommand}"
                             CommandParameter="{Binding .}">
