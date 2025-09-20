@@ -11,5 +11,10 @@ namespace DataBase.Model
         public bool IsCompleted { get; set; }
 
         public DateTime DateCreated { get; set; }
+
+        public TodoItem()
+        {
+            DateCreated = DateTime.Now;
+        }
     }
 }

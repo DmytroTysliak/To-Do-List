@@ -34,72 +34,87 @@
             <CollectionView.ItemTemplate>
                 <DataTemplate>
                     <Grid Padding="5" ColumnDefinitions="Auto,*,Auto" VerticalOptions="Center">
-                        <!-- Галочка, прив'язана до моделі (щоб зберігати стан) -->
+                        <!-- Check mark -->
                         <CheckBox x:Name="chkCompleted"
-                        Grid.Column="0"
-                        IsChecked="{Binding IsCompleted, Mode=TwoWay}"
-                        VerticalOptions="Center" />
+                              Grid.Column="0"
+                              IsChecked="{Binding IsCompleted, Mode=TwoWay}"
+                              VerticalOptions="Center" />
 
-                        <!-- Текст: використовує DataTrigger, який дивиться на IsChecked чекбокса -->
-                        <Label Grid.Column="1"
-                        Text="{Binding Title}"
-                        FontSize="23"
-                        VerticalOptions="Center"
-                        HorizontalOptions="StartAndExpand"
-                        Margin="5,0">
-                            <Label.Triggers>
-                                <DataTrigger TargetType="Label"
-                                Binding="{Binding Source={x:Reference chkCompleted}, Path=IsChecked}"
-                                Value="True">
-                                    <Setter Property="TextDecorations" Value="Strikethrough" />
-                                    <Setter Property="TextColor" Value="Gray" />
-                                </DataTrigger>
-                                <DataTrigger TargetType="Label"
-                                Binding="{Binding Source={x:Reference chkCompleted}, Path=IsChecked}"
-                                Value="False">
-                                    <Setter Property="TextDecorations" Value="None" />
-                                    <Setter Property="TextColor" Value="Black" />
-                                </DataTrigger>
-                            </Label.Triggers>
-                        </Label>
-
-                        <!-- Текст і дата -->
-                        <VerticalStackLayout Spacing="2" VerticalOptions="CenterAndExpand">
-                            <Label Grid.Column="1"
-                               Text="{Binding Title}"
+                        <!-- Text and data -->
+                        <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                            <Label Text="{Binding Title}"
                                FontSize="23"
-                               VerticalOptions="Center"
                                HorizontalOptions="StartAndExpand"
-                               Margin="5,0"/>
+                               Margin="5,0">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label"
+                                         Binding="{Binding Source={x:Reference chkCompleted}, Path=IsChecked}"
+                                         Value="True">
+                                        <Setter Property="TextDecorations" Value="Strikethrough" />
+                                        <Setter Property="TextColor" Value="Gray" />
+                                    </DataTrigger>
+                                    <DataTrigger TargetType="Label"
+                                         Binding="{Binding Source={x:Reference chkCompleted}, Path=IsChecked}"
+                                         Value="False">
+                                        <Setter Property="TextDecorations" Value="None" />
+                                        <Setter Property="TextColor" Value="Black" />
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
 
-                            <Label Grid.Column="2"
-                               Text="{Binding DueDate, StringFormat='{0:dd.MM.yyyy}'}"
+                            <Label Text="{Binding DueDate, StringFormat='до {0:dd.MM.yyyy}'}"
                                FontSize="14"
                                TextColor="Gray"
-                               VerticalOptions="End"
-                               HorizontalOptions="Start"
-                               Margin="5,25,0,0"/>  
+                               HorizontalOptions="Start" />
                         </VerticalStackLayout>
 
-                        <!-- Дві кнопки в одній горизонтальній групі -->
+                        <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                            <!-- Task Name -->
+                            <Label Text="{Binding Title}"
+                               FontSize="23"
+                               HorizontalOptions="StartAndExpand"
+                               Margin="5,0">
+                                <Label.Triggers>
+                                    <DataTrigger TargetType="Label"
+                                         Binding="{Binding Source={x:Reference chkCompleted}, Path=IsChecked}"
+                                         Value="True">
+                                        <Setter Property="TextDecorations" Value="Strikethrough" />
+                                        <Setter Property="TextColor" Value="Gray" />
+                                    </DataTrigger>
+                                    <DataTrigger TargetType="Label"
+                                         Binding="{Binding Source={x:Reference chkCompleted}, Path=IsChecked}"
+                                         Value="False">
+                                        <Setter Property="TextDecorations" Value="None" />
+                                        <Setter Property="TextColor" Value="Black" />
+                                    </DataTrigger>
+                                </Label.Triggers>
+                            </Label>
+
+                            <!-- Date of creating -->
+                            <Label Text="{Binding DateCreated, StringFormat='Created {0:dd.MM.yyyy}'}"
+                               FontSize="14"
+                               TextColor="Gray"
+                               HorizontalOptions="Start" />
+                        </VerticalStackLayout>
+
+
+                        <!-- Buttons -->
                         <HorizontalStackLayout Grid.Column="2" Spacing="10" HorizontalOptions="End">
-                            <!-- Кнопка редагування -->
-                            <Button WidthRequest="60" HeightRequest="60"
-                            CornerRadius="20"
-                            Shadow="5,5,0,0,Gray"
-                            BackgroundColor="White"
-                            Command="{Binding Source={RelativeSource AncestorType={x:Type local:MainViewModel}}, Path=EditItemCommand}"
-                            CommandParameter="{Binding .}">
+                            <!-- Edit -->
+                            <Button WidthRequest="40" HeightRequest="40"
+                                BackgroundColor="White"
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type local:MainViewModel}}, Path=EditItemCommand}"
+                                CommandParameter="{Binding .}">
                                 <Button.ImageSource>
                                     <FileImageSource File="pencil.png"/>
                                 </Button.ImageSource>
                             </Button>
 
-                            <!-- Кнопка видалення -->
-                            <Button WidthRequest="60" HeightRequest="60"
-                            BackgroundColor="Transparent"
-                            Command="{Binding Source={RelativeSource AncestorType={x:Type local:MainViewModel}}, Path=DeleteItemCommand}"
-                            CommandParameter="{Binding .}">
+                            <!-- Delete -->
+                            <Button WidthRequest="40" HeightRequest="40"
+                                BackgroundColor="Transparent"
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type local:MainViewModel}}, Path=DeleteItemCommand}"
+                                CommandParameter="{Binding .}">
                                 <Button.ImageSource>
                                     <FileImageSource File="trash.png"/>
                                 </Button.ImageSource>
