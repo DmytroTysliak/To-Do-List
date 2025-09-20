@@ -7,8 +7,8 @@ C:\MAUI\DB\DataBase\DataBase\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\spla
 C:\MAUI\DB\DataBase\DataBase\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\splashSplashScreen.scale-400.png
 C:\MAUI\DB\DataBase\DataBase\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\OpenSans-Regular.ttf
 C:\MAUI\DB\DataBase\DataBase\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\OpenSans-Semibold.ttf
-C:\MAUI\DB\DataBase\DataBase\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\pencil.scale-100.png
 C:\MAUI\DB\DataBase\DataBase\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\pencil_2.scale-100.png
+C:\MAUI\DB\DataBase\DataBase\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\pencil.scale-100.png
 C:\MAUI\DB\DataBase\DataBase\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\trash.scale-100.png
 C:\MAUI\DB\DataBase\DataBase\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\appiconLargeTile.scale-400.png
 C:\MAUI\DB\DataBase\DataBase\bin\Debug\net9.0-windows10.0.19041.0\win10-x64\appiconLargeTile.scale-200.png
@@ -444,8 +444,8 @@ C:\MAUI\DB\DataBase\DataBase\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\maui
 C:\MAUI\DB\DataBase\DataBase\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\mauifont.stamp
 C:\MAUI\DB\DataBase\DataBase\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\resizetizer\f\OpenSans-Regular.ttf
 C:\MAUI\DB\DataBase\DataBase\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\resizetizer\f\OpenSans-Semibold.ttf
-C:\MAUI\DB\DataBase\DataBase\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\resizetizer\r\pencil.scale-100.png
 C:\MAUI\DB\DataBase\DataBase\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\resizetizer\r\pencil_2.scale-100.png
+C:\MAUI\DB\DataBase\DataBase\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\resizetizer\r\pencil.scale-100.png
 C:\MAUI\DB\DataBase\DataBase\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\resizetizer\r\trash.scale-100.png
 C:\MAUI\DB\DataBase\DataBase\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\resizetizer\r\appiconLargeTile.scale-400.png
 C:\MAUI\DB\DataBase\DataBase\obj\Debug\net9.0-windows10.0.19041.0\win10-x64\resizetizer\r\appiconLargeTile.scale-200.png
