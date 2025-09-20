@@ -18,11 +18,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("DataBase")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-<<<<<<< HEAD
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0+4a21e56763137068e81af406653c3e49de5fcc92")]
-=======
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0+197e42ce22bf03e02f42dd5572b1973dd065f57f")]
->>>>>>> bugfix
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0+188f3433a13bed7eb3ac21132c422fdabfee762b")]
 [assembly: System.Reflection.AssemblyProductAttribute("DataBase")]
 [assembly: System.Reflection.AssemblyTitleAttribute("DataBase")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

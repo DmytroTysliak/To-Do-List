@@ -101,7 +101,7 @@
                         <!-- Buttons -->
                         <HorizontalStackLayout Grid.Column="2" Spacing="10" HorizontalOptions="End">
                             <!-- Edit -->
-                            <Button WidthRequest="40" HeightRequest="40"
+                            <Button WidthRequest="60" HeightRequest="60"
                                 BackgroundColor="White"
                                 Command="{Binding Source={RelativeSource AncestorType={x:Type local:MainViewModel}}, Path=EditItemCommand}"
                                 CommandParameter="{Binding .}">
@@ -111,7 +111,7 @@
                             </Button>
 
                             <!-- Delete -->
-                            <Button WidthRequest="40" HeightRequest="40"
+                            <Button WidthRequest="60" HeightRequest="60"
                                 BackgroundColor="Transparent"
                                 Command="{Binding Source={RelativeSource AncestorType={x:Type local:MainViewModel}}, Path=DeleteItemCommand}"
                                 CommandParameter="{Binding .}">
